@@ -314,7 +314,7 @@ const Exam = () => {
                     required
                   >
                     <option value="">Select Semester</option>
-                    {[1, 2, 3, 4, 5, 6, 7, 8].map((sem) => (
+                    {[1, 2, 3, 4, 5, 6].map((sem) => (
                       <option key={sem} value={sem}>
                         Semester {sem}
                       </option>

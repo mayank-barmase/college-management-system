@@ -4,6 +4,9 @@ const bcrypt = require("bcryptjs");
 const ApiResponse = require("../../utils/ApiResponse");
 const jwt = require("jsonwebtoken");
 const sendResetMail = require("../../utils/SendMail");
+const cloudinary = require("../../utils/cloudinary");
+
+
 
 const loginFacultyController = async (req, res) => {
   try {
@@ -50,7 +53,7 @@ const generateEmployeeId = () => {
 const registerFacultyController = async (req, res) => {
   try {
     const { email, phone } = req.body;
-    const profile = req.file.filename;
+    const profile =  req.file.path;
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return ApiResponse.badRequest("Invalid email format").send(res);
@@ -140,7 +143,7 @@ const updateFacultyController = async (req, res) => {
     }
 
     if (req.file) {
-      updateData.profile = req.file.filename;
+      updateData.profile = req.file.path;
     }
 
     if (updateData.dob) updateData.dob = new Date(updateData.dob);
@@ -169,6 +172,7 @@ const deleteFacultyController = async (req, res) => {
     }
 
     const user = await facultyDetails.findByIdAndDelete(req.params.id);
+                  await cloudinary.uploader.destroy(public_id);
     if (!user) {
       return ApiResponse.notFound("No Faculty Found").send(res);
     }

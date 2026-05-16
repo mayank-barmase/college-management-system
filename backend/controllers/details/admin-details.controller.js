@@ -4,6 +4,10 @@ const bcrypt = require("bcryptjs");
 const ApiResponse = require("../../utils/ApiResponse");
 const jwt = require("jsonwebtoken");
 const sendResetMail = require("../../utils/SendMail");
+const cloudinary = require("../../utils/cloudinary");
+
+
+
 
 const loginAdminController = async (req, res, next) => {
   try {
@@ -55,7 +59,7 @@ const registerAdminController = async (req, res, next) => {
   try {
     const { email, phone } = req.body;
 
-    const profile = req.file.filename;
+    const profile = req.file.path;
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return ApiResponse.badRequest("Invalid email format").send(res);
@@ -163,7 +167,7 @@ const updateDetailsController = async (req, res, next) => {
     }
 
     if (req.file) {
-      updateData.profile = req.file.filename;
+      updateData.profile = req.file.path;
     }
 
     if (updateData.dob) {
@@ -201,7 +205,7 @@ const deleteDetailsController = async (req, res, next) => {
     }
 
     await adminDetails.findByIdAndDelete(req.params.id);
-
+    await cloudinary.uploader.destroy(public_id);
     return ApiResponse.success(null, "Deleted Successfully!").send(res);
   } catch (error) {
     console.error("Delete Details Error: ", error);
@@ -341,6 +345,7 @@ const updateLoggedInPasswordController = async (req, res) => {
     return ApiResponse.internalServerError().send(res);
   }
 };
+
 
 module.exports = {
   loginAdminController,

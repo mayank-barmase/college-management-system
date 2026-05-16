@@ -4,6 +4,9 @@ const bcrypt = require("bcryptjs");
 const ApiResponse = require("../../utils/ApiResponse");
 const jwt = require("jsonwebtoken");
 const sendResetMail = require("../../utils/SendMail");
+const cloudinary = require("../../utils/cloudinary");
+
+
 
 const loginStudentController = async (req, res) => {
   try {
@@ -52,7 +55,7 @@ const getAllDetailsController = async (req, res) => {
 
 const registerStudentController = async (req, res) => {
   try {
-    const profile = req.file.filename;
+    const profile =  req.file.path;
 
     const enrollmentNo = Math.floor(100000 + Math.random() * 900000);
     const email = `${enrollmentNo}@gmail.com`;
@@ -192,7 +195,7 @@ const deleteDetailsController = async (req, res) => {
     }
 
     const user = await studentDetails.findById(req.params.id);
-
+                  await cloudinary.uploader.destroy(public_id);
     if (!user) {
       return ApiResponse.notFound("No Student Found").send(res);
     }
