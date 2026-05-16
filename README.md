@@ -144,7 +144,7 @@ college-management-system/
 
 ## 👨‍💻 Developed By
 **Mayank Barmase** 🚀
-
+*mayankbarmase4@gmail.com*
 
 
 ## Contributing
